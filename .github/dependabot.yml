@@ -1,0 +1,35 @@
+# Actualizaciones de las dependencias, los lunes y agrupadas en pocas PR. Las de
+# Angular van juntas, con las herramientas cuya versión depende de la suya.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # Una semana de espera: las versiones con código malicioso suelen retirarse antes.
+    # Las correcciones de seguridad no esperan.
+    cooldown:
+      default-days: 7
+    ignore:
+      # Angular 21 pide TypeScript 5.9 y Angular 22, la 6.0; ninguno admite más. Al subir
+      # de Angular, revisa el límite: npm view @angular/compiler-cli peerDependencies.typescript
+      - dependency-name: typescript
+        versions: ['>=6.1']
+    groups:
+      angular:
+        patterns: ['@angular/*', 'typescript', 'vitest', 'zone.js']
+      menores:
+        update-types: [minor, patch]
+        exclude-patterns: ['@angular/*', 'typescript', 'vitest', 'zone.js']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      acciones:
+        patterns: ['*']
