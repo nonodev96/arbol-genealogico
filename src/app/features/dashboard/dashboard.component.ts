@@ -6,11 +6,7 @@ import {
 	inject,
 	type OnInit,
 } from "@angular/core";
-import {
-	FormBuilder,
-	ReactiveFormsModule,
-	Validators,
-} from "@angular/forms";
+import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import {
 	MatDialog,
@@ -36,6 +32,7 @@ import { ConfirmDialogComponent } from "../../shared/confirm-dialog.component";
 
 /* ── New-tree dialog ───────────────────────────────── */
 @Component({
+	changeDetection: ChangeDetectionStrategy.Eager,
 	selector: "app-new-tree-dialog",
 	imports: [
 		ReactiveFormsModule,
@@ -94,13 +91,9 @@ export class NewTreeDialogComponent {
 
 /* ── Import dialog ─────────────────────────────────── */
 @Component({
+	changeDetection: ChangeDetectionStrategy.Eager,
 	selector: "app-import-dialog",
-	imports: [
-		MatDialogModule,
-		MatButtonModule,
-		MatIconModule,
-		TranslatePipe,
-	],
+	imports: [MatDialogModule, MatButtonModule, MatIconModule, TranslatePipe],
 	template: `
     <h2 mat-dialog-title><span class="dlg-marker">//</span> {{ 'TREE.IMPORT_DIALOG.TITLE' | translate }}</h2>
     <mat-dialog-content>
@@ -465,7 +458,8 @@ export class ImportDialogComponent {
       .dash-header { padding: 8px 12px; }
       .status-bar { padding: 4px 12px; }
     }
-  `],
+  `,
+	],
 })
 export class DashboardComponent implements OnInit {
 	private treeService = inject(TreeService);
@@ -479,7 +473,7 @@ export class DashboardComponent implements OnInit {
 	private translate = inject(TranslateService);
 
 	get currentLang(): string {
-		return this.translate.currentLang || "es";
+		return this.translate.currentLang() || "es";
 	}
 	changeLang(lang: string): void {
 		this.translate.use(lang);
@@ -512,7 +506,13 @@ export class DashboardComponent implements OnInit {
 			.subscribe(async ({ name, description }) => {
 				const tree = await this.treeService.createTree(name, description);
 				this.snack
-					.open(this.translate.instant("DASHBOARD.SNACK.TREE_CREATED", { name: tree.name }), this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"), { duration: 4000 })
+					.open(
+						this.translate.instant("DASHBOARD.SNACK.TREE_CREATED", {
+							name: tree.name,
+						}),
+						this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"),
+						{ duration: 4000 },
+					)
 					.onAction()
 					.subscribe(() => this.openTree(tree));
 				this.cdr.markForCheck();
@@ -522,18 +522,35 @@ export class DashboardComponent implements OnInit {
 	async duplicateTree(tree: FamilyTree): Promise<void> {
 		const copy = await this.treeService.duplicateTree(tree.id);
 		if (copy)
-			this.snack.open(this.translate.instant("DASHBOARD.SNACK.TREE_DUPLICATED", { name: copy.name }), "", { duration: 3000 });
+			this.snack.open(
+				this.translate.instant("DASHBOARD.SNACK.TREE_DUPLICATED", {
+					name: copy.name,
+				}),
+				"",
+				{ duration: 3000 },
+			);
 		this.cdr.markForCheck();
 	}
 
 	async deleteTree(tree: FamilyTree): Promise<void> {
-		const confirmed = await this.dialog.open(ConfirmDialogComponent, {
-			data: { message: this.translate.instant('CONFIRM.DELETE_TREE', { name: tree.name }) },
-			width: '380px',
-		}).afterClosed().toPromise();
+		const confirmed = await this.dialog
+			.open(ConfirmDialogComponent, {
+				data: {
+					message: this.translate.instant("CONFIRM.DELETE_TREE", {
+						name: tree.name,
+					}),
+				},
+				width: "380px",
+			})
+			.afterClosed()
+			.toPromise();
 		if (!confirmed) return;
 		await this.treeService.deleteTree(tree.id);
-		this.snack.open(this.translate.instant("DASHBOARD.SNACK.TREE_DELETED"), "", { duration: 2500 });
+		this.snack.open(
+			this.translate.instant("DASHBOARD.SNACK.TREE_DELETED"),
+			"",
+			{ duration: 2500 },
+		);
 		this.cdr.markForCheck();
 	}
 
@@ -560,18 +577,32 @@ export class DashboardComponent implements OnInit {
 						};
 						await this.storage.saveTree(updatedTree);
 						this.snack
-							.open(this.translate.instant("DASHBOARD.SNACK.IMPORTED", { name: tree.name }), this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"), { duration: 4000 })
+							.open(
+								this.translate.instant("DASHBOARD.SNACK.IMPORTED", {
+									name: tree.name,
+								}),
+								this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"),
+								{ duration: 4000 },
+							)
 							.onAction()
 							.subscribe(() => this.openTree(updatedTree));
 					} catch {
-						this.snack.open(this.translate.instant("DASHBOARD.SNACK.IMPORT_ERROR"), "", { duration: 3000 });
+						this.snack.open(
+							this.translate.instant("DASHBOARD.SNACK.IMPORT_ERROR"),
+							"",
+							{ duration: 3000 },
+						);
 					}
 					this.cdr.markForCheck();
 					return;
 				}
 				const tree = await this.exportService.importJSON(file);
 				if (!tree) {
-					this.snack.open(this.translate.instant("DASHBOARD.SNACK.IMPORT_ERROR"), "", { duration: 3000 });
+					this.snack.open(
+						this.translate.instant("DASHBOARD.SNACK.IMPORT_ERROR"),
+						"",
+						{ duration: 3000 },
+					);
 					return;
 				}
 				tree.id = crypto.randomUUID();
@@ -585,7 +616,13 @@ export class DashboardComponent implements OnInit {
 				};
 				await this.storage.saveTree(tree);
 				this.snack
-					.open(this.translate.instant("DASHBOARD.SNACK.IMPORTED", { name: tree.name }), this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"), { duration: 4000 })
+					.open(
+						this.translate.instant("DASHBOARD.SNACK.IMPORTED", {
+							name: tree.name,
+						}),
+						this.translate.instant("DASHBOARD.SNACK.OPEN_ACTION"),
+						{ duration: 4000 },
+					)
 					.onAction()
 					.subscribe(() => this.openTree(tree));
 				this.cdr.markForCheck();

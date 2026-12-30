@@ -1,4 +1,9 @@
-import { Component, inject, type OnInit } from "@angular/core";
+import {
+	ChangeDetectionStrategy,
+	Component,
+	inject,
+	type OnInit,
+} from "@angular/core";
 import {
 	FormBuilder,
 	type FormGroup,
@@ -49,6 +54,7 @@ const OPTIONS: RelOption[] = [
 ];
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.Eager,
 	selector: "app-relation-form",
 	imports: [
 		ReactiveFormsModule,
