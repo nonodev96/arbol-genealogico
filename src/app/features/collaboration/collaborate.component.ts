@@ -1,4 +1,9 @@
-import { Component, inject, type OnInit } from "@angular/core";
+import {
+	ChangeDetectionStrategy,
+	Component,
+	inject,
+	type OnInit,
+} from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { ActivatedRoute, Router, RouterModule } from "@angular/router";
@@ -9,13 +14,9 @@ import { CollaborationService } from "@core/services/collaboration.service";
 import { StorageService } from "@core/services/storage.service";
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.Eager,
 	selector: "app-collaborate",
-	imports: [
-		RouterModule,
-		MatButtonModule,
-		MatIconModule,
-		TranslatePipe,
-	],
+	imports: [RouterModule, MatButtonModule, MatIconModule, TranslatePipe],
 	template: `
     <div class="collab-page dot-grid">
 

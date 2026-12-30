@@ -27,8 +27,6 @@ export const appConfig: ApplicationConfig = {
 		provideTranslateService({
 			fallbackLang: "es",
 			lang: "es",
-			useDefaultLang: true,
-			defaultLanguage: "es",
 			loader: provideTranslateHttpLoader({
 				prefix: "assets/i18n/",
 				suffix: ".json",

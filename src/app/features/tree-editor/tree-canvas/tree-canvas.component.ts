@@ -1,18 +1,19 @@
 import { DecimalPipe } from "@angular/common";
 import {
 	type AfterViewInit,
+	ChangeDetectionStrategy,
 	Component,
+	effect,
 	type ElementRef,
 	EventEmitter,
-	effect,
-	Input,
 	inject,
+	Input,
 	type OnChanges,
 	type OnDestroy,
 	type OnInit,
 	Output,
-	type SimpleChanges,
 	signal,
+	type SimpleChanges,
 	ViewChild,
 } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
@@ -50,6 +51,7 @@ const C_DIM = "rgba(255,255,255,0.07)";
 const C_MID = "rgba(255,255,255,0.14)";
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.Eager,
 	selector: "app-tree-canvas",
 	imports: [DecimalPipe, MatIconModule, MatTooltipModule, TranslatePipe],
 	template: `

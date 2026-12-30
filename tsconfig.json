@@ -14,11 +14,10 @@
 		"importHelpers": true,
 		"target": "ES2022",
 		"module": "preserve",
-		"baseUrl": "./src",
 		"paths": {
-			"@layouts/*": ["app/layouts/*"],
-			"@shared/*": ["app/shared/*"],
-			"@core/*": ["app/core/*"]
+			"@layouts/*": ["./src/app/layouts/*"],
+			"@shared/*": ["./src/app/shared/*"],
+			"@core/*": ["./src/app/core/*"]
 		}
 	},
 	"angularCompilerOptions": {
